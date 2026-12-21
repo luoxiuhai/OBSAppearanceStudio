@@ -38,6 +38,19 @@ DFE5EA67708CE4C3F84207040EFC77E5F251891740EAD9ABF519A784A99C04AE
 > - 若点击“仍要运行”后**几秒钟内没有出窗口**，请看一眼任务栏：本工具是**单实例**程序，如果上一次的进程还残留着，第二次双击只会弹出“已经在运行了”的提示。到任务管理器结束残留的 `OBSAppearanceStudio.exe` 进程再启动即可。
 > - 放行过一次之后，SmartScreen 一般不会再拦截第二次。
 
+### 1.2 常见问题：为什么同一个 exe，有的副本双击就要管理员/弹蓝框？
+
+**现象**：从 GitHub 下载的副本双击即用、没有蓝框、不用管理员；但本地已有的旧副本却弹出“需要管理员权限”或 SmartScreen 蓝框。两份文件哈希完全一样。
+
+**原因**：问题不在 exe 文件本身，而在 **Windows 对某个文件路径的“历史记忆”**（程序兼容性助手 PCA 的记录）。若某个副本曾被以管理员身份运行，或曾被 SmartScreen 拦截过，Windows 会把这条记录写进注册表（`HKCU\...\AppCompatFlags\Compatibility Assistant\Store`），之后该路径的副本就一直带着这个“坏名声”——强制弹 UAC 或蓝框，即使程序自身是 `asInvoker`（不请求管理员）。
+
+**怎么解决**：
+1. 删掉那个“要管理员”的旧副本，改用本仓库 `release/` 或重新从 GitHub 下载的副本（新路径没有历史记录，即双击即用）。
+2. 如希望旧路径也干净，可删除该路径在 `HKCU\Software\Microsoft\Windows NT\CurrentVersion\AppCompatFlags\Compatibility Assistant\Store` 下的对应记录后再使用。
+3. 验证是否同类问题：对比文件哈希（见上），若一致但表现不同，基本就是“历史记录”作怪，而不是文件损坏。
+
+> 本工具内嵌清单为 `requestedExecutionLevel=asInvoker`，**不需要也不应**以管理员身份运行。若某份副本强制要求管理员，请按上面方法更换干净副本，而不是提升权限。
+
 ---
 
 ## 2. 运行环境

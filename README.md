@@ -10,14 +10,33 @@
 
 | 路径 | 说明 |
 | --- | --- |
-| `OBSAppearanceStudio.exe`（发布版） | 主程序（WinForms，AnyCPU，约 160 KB）。未纳入本仓库（见 [第 6 节从源码构建](#6-从源码构建)） |
+| [`release/OBSAppearanceStudio.exe`](release/OBSAppearanceStudio.exe) | 主程序（发布版，WinForms，AnyCPU，约 160 KB，SHA256 见下）。直接下载即可使用 |
 | [`catalog.json`](catalog.json) | 资源清单：9 款字体 + 1 套皮肤的下载地址、镜像、字节数、SHA256、许可证与上游 commit，用于审计/核对 |
 | [`licenses/`](licenses) | 10 份许可全文：`OFL_*.txt` × 9（SIL OFL 1.1）与 `MIT_Catppuccin.txt`（MIT） |
 | [`src/`](src) | 完整 C# 源码（24 个 `.cs`，C# 5 / .NET Framework 4.x，无 NuGet 依赖） |
 | [`tools/qa/OnlineTest.cs`](tools/qa/OnlineTest.cs) | 在线功能集成测试（仅测试构建编入，见第 7 节） |
 | [`tools/render/RenderTool.cs`](tools/render/RenderTool.cs) / [`tools/probe/`](tools/probe) | 开发期离屏渲染截图工具与主题变量探针 |
 
+`release/OBSAppearanceStudio.exe` 的 SHA256：
+
+```
+DFE5EA67708CE4C3F84207040EFC77E5F251891740EAD9ABF519A784A99C04AE
+```
+
 程序运行时会从**自身所在目录**读取 `licenses\`（“关于”页的“打开许可目录”）；`catalog.json` 是导出件，可用“关于 → 导出资源清单”在 exe 旁重新生成；在线的资源清单本身编译内嵌在 exe 里，不依赖外部文件。
+
+### 1.1 首次运行遇到 Windows 蓝色提示怎么办（SmartScreen）
+
+本工具是未签名的本地编译程序，Windows 的 SmartScreen 对“未知发布者”首次运行时可能弹出蓝色全屏提示 **“Windows 已保护你的电脑”**。这是**正常的**，不是病毒或损坏：
+
+1. 在蓝色提示页点击 **“更多信息”**（More info）；
+2. 再点击 **“仍要运行”**（Run anyway）；
+3. 程序随即正常启动。
+
+> 说明：
+> - 程序**不需要管理员权限**，也**不需要“以管理员身份运行”**——它只读写当前用户的目录与注册表。请始终以普通方式双击运行，不要勾选“以管理员身份运行”。
+> - 若点击“仍要运行”后**几秒钟内没有出窗口**，请看一眼任务栏：本工具是**单实例**程序，如果上一次的进程还残留着，第二次双击只会弹出“已经在运行了”的提示。到任务管理器结束残留的 `OBSAppearanceStudio.exe` 进程再启动即可。
+> - 放行过一次之后，SmartScreen 一般不会再拦截第二次。
 
 ---
 

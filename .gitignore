@@ -1,8 +1,12 @@
 # ===== 构建产物 =====
 build-out/
-*.exe
 *.dll
 *.pdb
+
+# exe 默认排除，但放行 release/ 目录下的正式发布版
+*.exe
+!release/
+!release/*.exe
 
 # ===== 编译/运行日志 =====
 *.log

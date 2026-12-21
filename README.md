@@ -10,7 +10,7 @@
 
 | 路径 | 说明 |
 | --- | --- |
-| [`release/OBSAppearanceStudio.exe`](release/OBSAppearanceStudio.exe) | 主程序（发布版，WinForms，AnyCPU，约 160 KB，SHA256 见下）。直接下载即可使用 |
+| [`release/OBSAppearanceStudio.exe`](release/OBSAppearanceStudio.exe) | 主程序（发布版，WinForms，AnyCPU，约 160 KB，SHA256 见下）。直接下载即可使用；亦可从 [**GitHub Releases**](https://github.com/luoxiuhai/OBSAppearanceStudio/releases) 获取带发布说明的正式版 |
 | [`catalog.json`](catalog.json) | 资源清单：9 款字体 + 1 套皮肤的下载地址、镜像、字节数、SHA256、许可证与上游 commit，用于审计/核对 |
 | [`licenses/`](licenses) | 10 份许可全文：`OFL_*.txt` × 9（SIL OFL 1.1）与 `MIT_Catppuccin.txt`（MIT） |
 | [`src/`](src) | 完整 C# 源码（24 个 `.cs`，C# 5 / .NET Framework 4.x，无 NuGet 依赖） |
